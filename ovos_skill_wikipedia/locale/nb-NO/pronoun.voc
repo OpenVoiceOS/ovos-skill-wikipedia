@@ -1,0 +1,6 @@
+# Anaforiske pronomen og påpekende ord: de står i stedet for en person eller ting nevnt tidligere i samtalen,
+# aldri for en artikkeltittel. Sjekkes av WikipediaSkill._is_anaphoric (nøyaktig treff, aldri delstreng).
+(han|hun|den|det|de)
+(ham|henne|dem)
+(hans|hennes|dens|dets|deres)
+(den|det|dette|denne|disse)
