@@ -112,13 +112,13 @@ class TestHandleSearch(unittest.TestCase):
             self.skill.handle_search(self._message("Ada Lovelace"))
         self.skill.gui.show_animated_image.assert_called_once_with("jumping.gif")
 
-    def test_gui_not_shown_for_non_default_session(self):
+    def test_gui_shown_for_non_default_session(self):
         with patch("ovos_skill_wikipedia.SessionManager") as mock_sm:
             mock_sm.get.return_value.session_id = "remote-xyz"
             mock_sm.get.return_value.lang = "en-US"
             self.skill.wiki.search.return_value = [_make_result()]
             self.skill.handle_search(self._message("Ada Lovelace"))
-        self.skill.gui.show_animated_image.assert_not_called()
+        self.skill.gui.show_animated_image.assert_called_once_with("jumping.gif")
 
     def test_anaphoric_slot_value_is_not_searched(self):
         self.skill.voc_list = MagicMock(return_value=["he", "him", "her", "it", "they"])
@@ -390,14 +390,14 @@ class TestWikiRoulette(unittest.TestCase):
             self.skill.handle_wiki_roulette_query(self._message())
         self.skill.gui.show_image.assert_called_once_with("http://img/banana.jpg")
 
-    def test_handle_roulette_no_image_for_remote_session(self):
+    def test_handle_roulette_image_for_remote_session(self):
         result = _make_result(title="Banana", summary="A fruit.", image="http://img/banana.jpg")
         self.skill._get_random_page = MagicMock(return_value=result)
         with patch("ovos_skill_wikipedia.SessionManager") as mock_sm:
             mock_sm.get.return_value.session_id = "remote-xyz"
             mock_sm.get.return_value.lang = "en-US"
             self.skill.handle_wiki_roulette_query(self._message())
-        self.skill.gui.show_image.assert_not_called()
+        self.skill.gui.show_image.assert_called_once_with("http://img/banana.jpg")
 
 
 # ---------------------------------------------------------------------------
