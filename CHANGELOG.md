@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.19.1a2](https://github.com/OpenVoiceOS/ovos-skill-wikipedia/tree/0.19.1a2) (2026-12-15)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-wikipedia/compare/0.19.1a1...0.19.1a2)
+
+**Merged pull requests:**
+
+- refactor: call numtag and chronologia directly [\#270](https://github.com/OpenVoiceOS/ovos-skill-wikipedia/pull/270) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.19.1a1](https://github.com/OpenVoiceOS/ovos-skill-wikipedia/tree/0.19.1a1) (2026-10-29)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-wikipedia/compare/0.19.0a1...0.19.1a1)
@@ -266,19 +274,19 @@
 
 ## [0.8.17a8](https://github.com/OpenVoiceOS/ovos-skill-wikipedia/tree/0.8.17a8) (2026-08-26)
 
-[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-wikipedia/compare/0.8.17a6...0.8.17a8)
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-wikipedia/compare/0.8.17a7...0.8.17a8)
 
 **Merged pull requests:**
 
 - translate\(kab-DZ\): update thats all.dialog [\#188](https://github.com/OpenVoiceOS/ovos-skill-wikipedia/pull/188) ([ovos-localize[bot]](https://github.com/apps/ovos-localize))
 
-## [0.8.17a6](https://github.com/OpenVoiceOS/ovos-skill-wikipedia/tree/0.8.17a6) (2026-08-26)
-
-[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-wikipedia/compare/0.8.17a7...0.8.17a6)
-
 ## [0.8.17a7](https://github.com/OpenVoiceOS/ovos-skill-wikipedia/tree/0.8.17a7) (2026-08-26)
 
-[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-wikipedia/compare/0.8.17a5...0.8.17a7)
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-wikipedia/compare/0.8.17a6...0.8.17a7)
+
+## [0.8.17a6](https://github.com/OpenVoiceOS/ovos-skill-wikipedia/tree/0.8.17a6) (2026-08-26)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-wikipedia/compare/0.8.17a5...0.8.17a6)
 
 **Merged pull requests:**
 
@@ -349,10 +357,6 @@
 ## [0.8.16a1](https://github.com/OpenVoiceOS/ovos-skill-wikipedia/tree/0.8.16a1) (2026-03-24)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-wikipedia/compare/0.8.15a1...0.8.16a1)
-
-**Merged pull requests:**
-
-- fix: rename bare lang code locale directories [\#164](https://github.com/OpenVoiceOS/ovos-skill-wikipedia/pull/164) ([ovos-localize[bot]](https://github.com/apps/ovos-localize))
 
 ## [0.8.15a1](https://github.com/OpenVoiceOS/ovos-skill-wikipedia/tree/0.8.15a1) (2026-03-24)
 
