@@ -1,0 +1,22 @@
+{
+  "skill_id": "ovos-skill-wikipedia.openvoiceos",
+  "source": "https://github.com/OpenVoiceOS/ovos-skill-wikipedia",
+  "name": "Wikipedia",
+  "description": "Spør Wikipedia for å få svar på alle spørsmålene dine. Få bare et sammendrag, eller be om mer for å få utfyllende informasjon.",
+  "examples": [
+    "Fortell meg om Roald Amundsen på Wikipedia",
+    "Hva sier Wikipedia om bønner",
+    "Sjekk Wikipedia for bønner",
+    "Slå opp Pembroke Welsh Corgi på Wikipedia",
+    "Søk på Wikipedia etter sjokolade",
+    "Fortell meg mer"
+  ],
+  "tags": [
+    "wikipedia",
+    "leksikon",
+    "allmennkunnskap",
+    "wiki",
+    "spørsmål",
+    "oppslag"
+  ]
+}
