@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.19.1a3](https://github.com/OpenVoiceOS/ovos-skill-wikipedia/tree/0.19.1a3) (2026-12-22)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-wikipedia/compare/0.19.1a2...0.19.1a3)
+
+**Merged pull requests:**
+
+- fix: show the search animation and picture on the screen of the session that asked [\#273](https://github.com/OpenVoiceOS/ovos-skill-wikipedia/pull/273) ([andlo](https://github.com/andlo))
+- feat: Norwegian Bokmål \(nb-NO\), machine translated [\#268](https://github.com/OpenVoiceOS/ovos-skill-wikipedia/pull/268) ([andlo](https://github.com/andlo))
+
 ## [0.19.1a2](https://github.com/OpenVoiceOS/ovos-skill-wikipedia/tree/0.19.1a2) (2026-12-15)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-wikipedia/compare/0.19.1a1...0.19.1a2)
@@ -274,19 +283,19 @@
 
 ## [0.8.17a8](https://github.com/OpenVoiceOS/ovos-skill-wikipedia/tree/0.8.17a8) (2026-08-26)
 
-[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-wikipedia/compare/0.8.17a7...0.8.17a8)
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-wikipedia/compare/0.8.17a6...0.8.17a8)
 
 **Merged pull requests:**
 
 - translate\(kab-DZ\): update thats all.dialog [\#188](https://github.com/OpenVoiceOS/ovos-skill-wikipedia/pull/188) ([ovos-localize[bot]](https://github.com/apps/ovos-localize))
 
-## [0.8.17a7](https://github.com/OpenVoiceOS/ovos-skill-wikipedia/tree/0.8.17a7) (2026-08-26)
-
-[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-wikipedia/compare/0.8.17a6...0.8.17a7)
-
 ## [0.8.17a6](https://github.com/OpenVoiceOS/ovos-skill-wikipedia/tree/0.8.17a6) (2026-08-26)
 
-[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-wikipedia/compare/0.8.17a5...0.8.17a6)
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-wikipedia/compare/0.8.17a7...0.8.17a6)
+
+## [0.8.17a7](https://github.com/OpenVoiceOS/ovos-skill-wikipedia/tree/0.8.17a7) (2026-08-26)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-wikipedia/compare/0.8.17a5...0.8.17a7)
 
 **Merged pull requests:**
 
@@ -348,11 +357,6 @@
 ## [0.8.16a2](https://github.com/OpenVoiceOS/ovos-skill-wikipedia/tree/0.8.16a2) (2026-04-04)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-wikipedia/compare/0.8.16a1...0.8.16a2)
-
-**Merged pull requests:**
-
-- ci: modernize GitHub workflows [\#167](https://github.com/OpenVoiceOS/ovos-skill-wikipedia/pull/167) ([JarbasAl](https://github.com/JarbasAl))
-- fix\(i18n\): normalize locale folders to canonical BCP-47 [\#166](https://github.com/OpenVoiceOS/ovos-skill-wikipedia/pull/166) ([JarbasAl](https://github.com/JarbasAl))
 
 ## [0.8.16a1](https://github.com/OpenVoiceOS/ovos-skill-wikipedia/tree/0.8.16a1) (2026-03-24)
 
