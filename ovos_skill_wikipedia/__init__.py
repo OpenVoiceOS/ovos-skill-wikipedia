@@ -59,6 +59,21 @@ class WikipediaSkill(OVOSSkill):
         """
         return phrase.strip().lower() in set(self.voc_list("pronoun", lang=lang))
 
+    def _subject(self, phrase: str, lang: str) -> str:
+        """What a common query asks about, without the question around it:
+        "hvad er en elefant" -> "elefant". Wikipedia's search, and the score of
+        its results (the title against the query), are far better for the
+        subject alone. Only a question at the start (question.voc), the longest
+        that fits; with none, or nothing after it, the phrase as it is.
+        """
+        text = phrase.strip()
+        low = text.lower()
+        for q in sorted({w.strip().lower() for w in self.voc_list("question", lang=lang) or []},
+                        key=len, reverse=True):
+            if q and low.startswith(q + " "):
+                return text[len(q):].strip(" ?!.") or text
+        return text
+
     @staticmethod
     def _remaining_chunks(summary: str, spoken: str) -> List[str]:
         """Split whatever of ``summary`` was not already ``spoken`` into
@@ -197,7 +212,7 @@ class WikipediaSkill(OVOSSkill):
             "lang": lang,
             "image": None
         }
-        results = self.wiki.search(phrase, lang=sess.lang)
+        results = self.wiki.search(self._subject(phrase, lang), lang=sess.lang)
         if results:
             best = results[0]
             self.log.info(f"Wikipedia answer: {best.summary}")

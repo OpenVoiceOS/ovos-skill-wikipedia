@@ -1,0 +1,13 @@
+# Spørgsmålet omkring det, der spørges om: fjernet før opslaget, så "hvad er en
+# elefant" søger efter "elefant" og titlen matcher (WikipediaSkill._subject).
+# Kun i starten af sætningen, og det længste der passer.
+hvad er (en|et|den|det)
+hvad er
+hvad var (en|et|den|det)
+hvad var
+hvem er
+hvem var
+hvad betyder
+hvad ved du om
+fortæl mig om
+fortæl om
