@@ -397,7 +397,56 @@ class TestWikiRoulette(unittest.TestCase):
             mock_sm.get.return_value.session_id = "remote-xyz"
             mock_sm.get.return_value.lang = "en-US"
             self.skill.handle_wiki_roulette_query(self._message())
+        self.skill.gui.show_animated_image.assert_called_once_with("jumping.gif")
         self.skill.gui.show_image.assert_called_once_with("http://img/banana.jpg")
+
+
+# ---------------------------------------------------------------------------
+# GUI session routing on the bus
+# ---------------------------------------------------------------------------
+
+class TestGuiSessionRouting(unittest.TestCase):
+    """Drive the handlers over the bus with the real GUIInterface. ovos-gui
+    routes a page by the session in the message context, and a message with no
+    session goes to the local screen."""
+
+    def setUp(self):
+        self.skill = _make_skill()
+        self.addCleanup(self.skill.default_shutdown)
+        self.gui_messages = []
+        for msg_type in ("gui.page.show", "gui.value.set"):
+            self.skill.bus.on(msg_type, self.gui_messages.append)
+
+    def _run_intent(self, intent, data, session_id):
+        session = Session(session_id, lang="en-US")
+        self.skill.bus.emit(Message(f"{self.skill.skill_id}:{intent}", data,
+                                    {"session": session.serialize()}))
+
+    def _assert_routed_to(self, session_id, pages):
+        shown = [m for m in self.gui_messages if m.msg_type == "gui.page.show"]
+        self.assertEqual([m.data["page_names"] for m in shown], pages)
+        self.assertIn("gui.value.set", [m.msg_type for m in self.gui_messages])
+        for m in self.gui_messages:
+            self.assertEqual(m.context.get("session", {}).get("session_id"),
+                             session_id, m.msg_type)
+
+    def test_search_pages_carry_the_originating_session(self):
+        self.skill.wiki.search.return_value = [_make_result()]
+        for session_id in ("remote-xyz", "default"):
+            with self.subTest(session_id=session_id):
+                self.gui_messages.clear()
+                self._run_intent("wiki.intent", {"query": "Ada Lovelace"}, session_id)
+                self._assert_routed_to(session_id, [["SYSTEM_AnimatedImageFrame"]])
+
+    def test_roulette_pages_carry_the_originating_session(self):
+        self.skill._get_random_page = MagicMock(
+            return_value=_make_result(image="http://img/banana.jpg"))
+        for session_id in ("remote-xyz", "default"):
+            with self.subTest(session_id=session_id):
+                self.gui_messages.clear()
+                self._run_intent("wikiroulette.intent", {}, session_id)
+                self._assert_routed_to(session_id, [["SYSTEM_AnimatedImageFrame"],
+                                                    ["SYSTEM_ImageFrame"]])
 
 
 # ---------------------------------------------------------------------------
