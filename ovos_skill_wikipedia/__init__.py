@@ -89,8 +89,7 @@ class WikipediaSkill(OVOSSkill):
             # stage (context fill or a re-prompt) instead of searching for it
             self.speak_dialog("no_query")
             return
-        if sess.session_id == "default":
-            self.gui.show_animated_image("jumping.gif")
+        self.gui.show_animated_image("jumping.gif")
         self.speak_dialog("searching", {"query": query})
         results = self.wiki.search(query, lang=sess.lang)
         if results:
@@ -158,13 +157,12 @@ class WikipediaSkill(OVOSSkill):
         """Speak a random Wikipedia page."""
         sess = SessionManager.get()
         lang = sess.lang.split("-")[0]
-        if sess.session_id == "default":
-            self.gui.show_animated_image("jumping.gif")
+        self.gui.show_animated_image("jumping.gif")
         self.speak_dialog("wikiroulette")
         result = self._get_random_page(lang)
         if result:
             self.speak(result.title + ". " + (result.best_passage or result.summary))
-            if sess.session_id == "default" and result.image:
+            if result.image:
                 self.gui.show_image(result.image)
         else:
             self.speak_dialog("no_answer")
