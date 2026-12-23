@@ -174,6 +174,23 @@ class TestMatchCommonQuery(unittest.TestCase):
             ret = self.skill.match_common_query("what is python", "en-US")
         self.assertEqual(ret, ("Python is a language.", 0.85))
 
+    def test_searches_for_the_subject_without_the_question(self):
+        """"hvad er en elefant" scores low against the page "Elefanter" as a
+        whole sentence; the subject alone is what Wikipedia should be asked."""
+        words = {"question": ["hvad er en", "hvad er", "fortæl mig om"], "pronoun": []}
+        self.skill.voc_list = MagicMock(side_effect=lambda voc, lang=None: words.get(voc, []))
+        self.skill.wiki.search.return_value = [_make_result(title="Elefanter", summary="Elefanter er pattedyr.")]
+        with patch("ovos_skill_wikipedia.SessionManager") as mock_sm:
+            mock_sm.get.return_value.session_id = "s1"
+            mock_sm.get.return_value.lang = "da-DK"
+            self.skill.match_common_query("hvad er en elefant", "da-DK")
+            self.skill.match_common_query("Fortæl mig om elefanter?", "da-DK")
+            self.skill.match_common_query("elefant", "da-DK")
+            self.skill.match_common_query("hvad er", "da-DK")
+            self.skill.match_common_query("hvad erstatter smør", "da-DK")
+        asked = [c.args[0] for c in self.skill.wiki.search.call_args_list]
+        self.assertEqual(asked, ["elefant", "elefanter", "elefant", "hvad er", "hvad erstatter smør"])
+
     def test_returns_none_when_no_results(self):
         self.skill.wiki.search.return_value = []
         with patch("ovos_skill_wikipedia.SessionManager") as mock_sm:
