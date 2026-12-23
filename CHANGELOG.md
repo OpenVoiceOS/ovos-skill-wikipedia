@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.19.2a1](https://github.com/OpenVoiceOS/ovos-skill-wikipedia/tree/0.19.2a1) (2026-12-23)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-wikipedia/compare/0.19.1a3...0.19.2a1)
+
+**Merged pull requests:**
+
+- ci: publish the alpha when a fork pull request is merged [\#276](https://github.com/OpenVoiceOS/ovos-skill-wikipedia/pull/276) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+- fix: common query searches for the subject, without the question around it [\#275](https://github.com/OpenVoiceOS/ovos-skill-wikipedia/pull/275) ([andlo](https://github.com/andlo))
+
 ## [0.19.1a3](https://github.com/OpenVoiceOS/ovos-skill-wikipedia/tree/0.19.1a3) (2026-12-22)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-wikipedia/compare/0.19.1a2...0.19.1a3)
@@ -283,19 +292,19 @@
 
 ## [0.8.17a8](https://github.com/OpenVoiceOS/ovos-skill-wikipedia/tree/0.8.17a8) (2026-08-26)
 
-[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-wikipedia/compare/0.8.17a6...0.8.17a8)
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-wikipedia/compare/0.8.17a7...0.8.17a8)
 
 **Merged pull requests:**
 
 - translate\(kab-DZ\): update thats all.dialog [\#188](https://github.com/OpenVoiceOS/ovos-skill-wikipedia/pull/188) ([ovos-localize[bot]](https://github.com/apps/ovos-localize))
 
-## [0.8.17a6](https://github.com/OpenVoiceOS/ovos-skill-wikipedia/tree/0.8.17a6) (2026-08-26)
-
-[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-wikipedia/compare/0.8.17a7...0.8.17a6)
-
 ## [0.8.17a7](https://github.com/OpenVoiceOS/ovos-skill-wikipedia/tree/0.8.17a7) (2026-08-26)
 
-[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-wikipedia/compare/0.8.17a5...0.8.17a7)
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-wikipedia/compare/0.8.17a6...0.8.17a7)
+
+## [0.8.17a6](https://github.com/OpenVoiceOS/ovos-skill-wikipedia/tree/0.8.17a6) (2026-08-26)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-wikipedia/compare/0.8.17a5...0.8.17a6)
 
 **Merged pull requests:**
 
@@ -344,15 +353,10 @@
 **Merged pull requests:**
 
 - fix: update version\_file path in release workflows [\#172](https://github.com/OpenVoiceOS/ovos-skill-wikipedia/pull/172) ([JarbasAl](https://github.com/JarbasAl))
-- feat: migrate package, add CI workflows, implement wikiroulette [\#171](https://github.com/OpenVoiceOS/ovos-skill-wikipedia/pull/171) ([JarbasAl](https://github.com/JarbasAl))
 
 ## [0.8.16a3](https://github.com/OpenVoiceOS/ovos-skill-wikipedia/tree/0.8.16a3) (2026-04-09)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-wikipedia/compare/0.8.16a2...0.8.16a3)
-
-**Merged pull requests:**
-
-- chore\(ovos-skill-wikipedia\): allow ovos-workshop\<9.0.0 [\#169](https://github.com/OpenVoiceOS/ovos-skill-wikipedia/pull/169) ([JarbasAl](https://github.com/JarbasAl))
 
 ## [0.8.16a2](https://github.com/OpenVoiceOS/ovos-skill-wikipedia/tree/0.8.16a2) (2026-04-04)
 
