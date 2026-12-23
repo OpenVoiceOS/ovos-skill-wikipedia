@@ -466,7 +466,7 @@ class TestWikiMoreContext(unittest.TestCase):
         with patch("ovos_skill_wikipedia.SessionManager") as mock_sm:
             mock_sm.get.return_value = session
             self.skill.handle_search(self._message())
-        self.assertNotIn(f"{self.skill.skill_id}:prev_wiki_article", session.intent_context or {})
+        self.assertFalse([k for k in session.intent_context or {} if k.endswith("prev_wiki_article")])
 
     def test_wiki_more_speaks_next_chunk_and_keeps_context(self):
         session = Session("s-more-3")
