@@ -1,0 +1,16 @@
+# The question around what is asked about: taken off before the search, so
+# "what is an elephant" searches for "elephant" and the title matches
+# (WikipediaSkill._subject). Only at the start, and the longest that fits.
+what is (a|an|the)
+what is
+what's (a|an|the)
+what's
+what are
+what was (a|an|the)
+what was
+who is
+who was
+who were
+what does
+what do you know about
+tell me about
