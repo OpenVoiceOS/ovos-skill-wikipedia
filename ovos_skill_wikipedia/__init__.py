@@ -20,11 +20,10 @@ from ovos_wikipedia import WikipediaRetrievalEngine, WikipediaResult
 from ovos_workshop.decorators import intent_handler, common_query
 from ovos_workshop.skills.ovos import OVOSSkill
 
-# OVOS-CONTEXT-1 shared-scope key holding the title + unread sentence chunks
-# of the last article looked up, so a follow-up "tell me more" can continue
-# reading it. Session context values are opaque JSON-able payloads (not
-# limited to adapt-engine's plain context words), so title and chunks are
-# packed on this separator into one string rather than needing a dict.
+# OVOS-CONTEXT-1 private key (§3, stored as `<skill_id>:prev_wiki_article`)
+# holding the title + unread sentence chunks of the last article looked up, so
+# a follow-up "tell me more" can continue reading it. A context value is a
+# string or null (§2), so title and chunks are packed on this separator.
 PREV_WIKI_ARTICLE_CONTEXT = "prev_wiki_article"
 _CONTEXT_SEP = "\x1f"
 
@@ -115,22 +114,20 @@ class WikipediaSkill(OVOSSkill):
             if chunks:
                 sess.set_intent_context(PREV_WIKI_ARTICLE_CONTEXT,
                                          _CONTEXT_SEP.join([best.title] + chunks),
-                                         scope="shared", turns_remaining=3)
+                                         owner_id=self.skill_id, turns_remaining=3)
         else:
             self.speak_dialog("no_answer")
 
-    @staticmethod
-    def _read_prev_wiki_article(session) -> Tuple[str, List[str]]:
-        """Read the "prev_wiki_article" OVOS-CONTEXT-1 shared-scope entry
+    def _read_prev_wiki_article(self, session) -> Tuple[str, List[str]]:
+        """Read the "prev_wiki_article" OVOS-CONTEXT-1 private entry
         back out of the session."""
-        entry = (session.intent_context or {}).get(PREV_WIKI_ARTICLE_CONTEXT)
+        entry = (session.intent_context or {}).get(f"{self.skill_id}:{PREV_WIKI_ARTICLE_CONTEXT}")
         if not isinstance(entry, dict) or not isinstance(entry.get("value"), str):
             return "", []
         title, *chunks = entry["value"].split(_CONTEXT_SEP)
         return title, chunks
 
-    @intent_handler("wiki_more.intent",
-                     requires_context=[{"key": PREV_WIKI_ARTICLE_CONTEXT, "scope": "shared"}])
+    @intent_handler("wiki_more.intent", requires_context=[PREV_WIKI_ARTICLE_CONTEXT])
     def handle_wiki_more_intent(self, message):
         """Follow-up "tell me more" -- speak the next unread chunk of the
         last article looked up via ``handle_search``.
@@ -145,7 +142,7 @@ class WikipediaSkill(OVOSSkill):
         title, chunks = self._read_prev_wiki_article(session)
         if not chunks:
             self.speak_dialog("nothing_more", {"title": title})
-            session.remove_intent_context(PREV_WIKI_ARTICLE_CONTEXT, scope="shared")
+            session.remove_intent_context(PREV_WIKI_ARTICLE_CONTEXT, owner_id=self.skill_id)
             return
         next_chunk, remaining = chunks[0], chunks[1:]
         self.speak(next_chunk)
@@ -154,7 +151,7 @@ class WikipediaSkill(OVOSSkill):
         # nothing_more.dialog, instead of falling back to an empty {title}
         session.set_intent_context(PREV_WIKI_ARTICLE_CONTEXT,
                                     _CONTEXT_SEP.join([title] + remaining),
-                                    scope="shared", turns_remaining=3)
+                                    owner_id=self.skill_id, turns_remaining=3)
 
     def _get_random_page(self, lang: str) -> Optional[WikipediaResult]:
         url = f"https://{lang}.wikipedia.org/w/api.php"

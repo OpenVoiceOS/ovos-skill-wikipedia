@@ -435,9 +435,9 @@ class TestWikiMoreContext(unittest.TestCase):
 
     def _prime_context(self, session, title, chunks):
         """Write "prev_wiki_article" the same way ``session.set_intent_context``
-        does: OVOS-CONTEXT-1 shared scope, packed on the same separator."""
+        does: OVOS-CONTEXT-1 private scope, packed on the same separator."""
         session.intent_context = {
-            "prev_wiki_article": {"value": "\x1f".join([title] + chunks)}
+            f"{self.skill.skill_id}:prev_wiki_article": {"value": "\x1f".join([title] + chunks)}
         }
 
     def test_handle_search_sets_context_when_summary_has_leftover_sentences(self):
@@ -452,7 +452,7 @@ class TestWikiMoreContext(unittest.TestCase):
         with patch("ovos_skill_wikipedia.SessionManager") as mock_sm:
             mock_sm.get.return_value = session
             self.skill.handle_search(self._message())
-        entry = session.intent_context["prev_wiki_article"]
+        entry = session.intent_context[f"{self.skill.skill_id}:prev_wiki_article"]
         self.assertEqual(
             entry["value"],
             "Ada Lovelace\x1fShe worked with Babbage.\x1fShe wrote the first algorithm.",
@@ -466,7 +466,7 @@ class TestWikiMoreContext(unittest.TestCase):
         with patch("ovos_skill_wikipedia.SessionManager") as mock_sm:
             mock_sm.get.return_value = session
             self.skill.handle_search(self._message())
-        self.assertNotIn("prev_wiki_article", session.intent_context or {})
+        self.assertFalse([k for k in session.intent_context or {} if k.endswith("prev_wiki_article")])
 
     def test_wiki_more_speaks_next_chunk_and_keeps_context(self):
         session = Session("s-more-3")
@@ -475,7 +475,7 @@ class TestWikiMoreContext(unittest.TestCase):
             mock_sm.get.return_value = session
             self.skill.handle_wiki_more_intent(self._message())
         self.skill.speak.assert_called_once_with("First more bit.")
-        entry = session.intent_context["prev_wiki_article"]
+        entry = session.intent_context[f"{self.skill.skill_id}:prev_wiki_article"]
         self.assertEqual(entry["value"], "Ada Lovelace\x1fSecond more bit.")
 
     def test_wiki_more_exhausts_and_speaks_nothing_more_dialog(self):
@@ -485,7 +485,7 @@ class TestWikiMoreContext(unittest.TestCase):
             mock_sm.get.return_value = session
             self.skill.handle_wiki_more_intent(self._message())
         self.skill.speak.assert_called_once_with("Last bit.")
-        entry = session.intent_context["prev_wiki_article"]
+        entry = session.intent_context[f"{self.skill.skill_id}:prev_wiki_article"]
         self.assertEqual(entry["value"], "Ada Lovelace")
 
         # a second "more" call sees the now-empty chunk list this write
@@ -496,7 +496,7 @@ class TestWikiMoreContext(unittest.TestCase):
             self.skill.handle_wiki_more_intent(self._message())
         self.skill.speak_dialog.assert_called_once_with(
             "nothing_more", {"title": "Ada Lovelace"})
-        self.assertIsNone(session.intent_context["prev_wiki_article"])
+        self.assertIsNone(session.intent_context[f"{self.skill.skill_id}:prev_wiki_article"])
 
     def test_wiki_more_without_context_speaks_nothing_more_dialog(self):
         session = Session("s-more-5")
