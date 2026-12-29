@@ -31,7 +31,7 @@ _CONTEXT_SEP = "\x1f"
 SPOKEN_SENTENCES = 2
 # where a sentence ends: not after an initial ("George W. Bush", "U.S. state"),
 # and not when the next word starts small ("approx. ten")
-_SENTENCE_END = re.compile(r"(?<=[^A-Z\s][.!?])\s+(?![a-z])")
+_SENTENCE_END = re.compile(r"(?<=[^A-Z\s][.!?])\s+(?![a-z\s])")
 
 
 class WikipediaSkill(OVOSSkill):
@@ -94,7 +94,7 @@ class WikipediaSkill(OVOSSkill):
             text = ""
         elif spoken and spoken in text:
             text = text.replace(spoken, "", 1)
-        return [s.strip() for s in re.split(r"(?<=[.!?])\s+", text) if s.strip()]
+        return [s.strip() for s in _SENTENCE_END.split(text) if s.strip()]
 
     def _spoken(self, result: WikipediaResult) -> str:
         """What is said of ``result``: the passage the extractive QA found, or

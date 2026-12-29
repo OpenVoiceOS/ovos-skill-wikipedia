@@ -386,6 +386,17 @@ class TestSpokenAnswer(unittest.TestCase):
                          "George W. Bush was the 43rd president of the U.S. He served two terms, approx. eight years. "
                          "He is a Texan.")
 
+    def test_two_spaces_before_a_small_word(self):
+        self.skill.settings = {"spoken_sentences": 1}
+        self.assertEqual(self._ask(Session("s-short-6"), summary="It took approx.  ten years. She retired."),
+                         "It took approx.  ten years.")
+
+    def test_the_rest_is_whole_sentences_too(self):
+        session = Session("s-short-7")
+        self._ask(session, summary="First one. Second one. George W. Bush painted. He retired.")
+        self.assertEqual(session.intent_context[f"{self.skill.skill_id}:prev_wiki_article"]["value"],
+                         "Fraction\x1fGeorge W. Bush painted.\x1fHe retired.")
+
 
 # ---------------------------------------------------------------------------
 # WikiRoulette
