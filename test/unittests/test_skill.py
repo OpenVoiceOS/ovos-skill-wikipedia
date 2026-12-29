@@ -341,6 +341,63 @@ class TestCqCallback(unittest.TestCase):
         self.skill.gui.show_image.assert_not_called()
 
 
+class TestSpokenAnswer(unittest.TestCase):
+    """An introduction can be minutes of speech: a couple of sentences are
+    said, and the rest waits for "tell me more"."""
+
+    LONG = ("A fraction represents a part of a whole. It describes how many parts there are. "
+            "A simple fraction has a numerator. It also has a denominator.")
+
+    def setUp(self):
+        self.skill = _make_skill()
+        self.skill.settings = {}
+        self.skill.gui = MagicMock()
+        self.skill.voc_match = MagicMock(return_value=False)
+
+    def _ask(self, session, **kwargs):
+        self.skill.wiki.search.return_value = [_make_result(title="Fraction", **kwargs)]
+        with patch("ovos_skill_wikipedia.SessionManager") as mock_sm:
+            mock_sm.get.return_value = session
+            answer, _ = self.skill.match_common_query("what is a fraction", "en-US")
+            self.skill.cq_callback("what is a fraction", answer, "en-US")
+        return answer
+
+    def test_two_sentences_and_the_rest_for_tell_me_more(self):
+        session = Session("s-short-1")
+        self.assertEqual(self._ask(session, summary=self.LONG),
+                         "A fraction represents a part of a whole. It describes how many parts there are.")
+        self.assertEqual(session.intent_context[f"{self.skill.skill_id}:prev_wiki_article"]["value"],
+                         "Fraction\x1fA simple fraction has a numerator.\x1fIt also has a denominator.")
+
+    def test_as_many_sentences_as_the_settings_say(self):
+        self.skill.settings = {"spoken_sentences": 1}
+        self.assertEqual(self._ask(Session("s-short-2"), summary=self.LONG), "A fraction represents a part of a whole.")
+        self.skill.settings = {"spoken_sentences": 0}
+        self.assertEqual(self._ask(Session("s-short-3"), summary=self.LONG), self.LONG)
+
+    def test_the_passage_of_the_extractive_qa_is_used(self):
+        self.assertEqual(self._ask(Session("s-short-4"), summary=self.LONG, best_passage="It also has a denominator."),
+                         "It also has a denominator.")
+
+    def test_an_initial_or_a_small_word_is_not_the_end(self):
+        text = ("George W. Bush was the 43rd president of the U.S. He served two terms, approx. eight years. "
+                "He is a Texan. He paints.")
+        self.assertEqual(self._ask(Session("s-short-5"), summary=text),
+                         "George W. Bush was the 43rd president of the U.S. He served two terms, approx. eight years. "
+                         "He is a Texan.")
+
+    def test_two_spaces_before_a_small_word(self):
+        self.skill.settings = {"spoken_sentences": 1}
+        self.assertEqual(self._ask(Session("s-short-6"), summary="It took approx.  ten years. She retired."),
+                         "It took approx.  ten years.")
+
+    def test_the_rest_is_whole_sentences_too(self):
+        session = Session("s-short-7")
+        self._ask(session, summary="First one. Second one. George W. Bush painted. He retired.")
+        self.assertEqual(session.intent_context[f"{self.skill.skill_id}:prev_wiki_article"]["value"],
+                         "Fraction\x1fGeorge W. Bush painted.\x1fHe retired.")
+
+
 # ---------------------------------------------------------------------------
 # WikiRoulette
 # ---------------------------------------------------------------------------
