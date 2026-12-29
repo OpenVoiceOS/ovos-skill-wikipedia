@@ -27,6 +27,12 @@ from ovos_workshop.skills.ovos import OVOSSkill
 PREV_WIKI_ARTICLE_CONTEXT = "prev_wiki_article"
 _CONTEXT_SEP = "\x1f"
 
+# how much of an article is said before "tell me more"
+SPOKEN_SENTENCES = 2
+# where a sentence ends: not after an initial ("George W. Bush", "U.S. state"),
+# and not when the next word starts small ("approx. ten")
+_SENTENCE_END = re.compile(r"(?<=[^A-Z\s][.!?])\s+(?![a-z])")
+
 
 class WikipediaSkill(OVOSSkill):
     def __init__(self, *args, **kwargs):
@@ -90,6 +96,29 @@ class WikipediaSkill(OVOSSkill):
             text = text.replace(spoken, "", 1)
         return [s.strip() for s in re.split(r"(?<=[.!?])\s+", text) if s.strip()]
 
+    def _spoken(self, result: WikipediaResult) -> str:
+        """What is said of ``result``: the passage the extractive QA found, or
+        the first sentences of the summary (``spoken_sentences`` in the
+        settings, 0 for all of it). A summary is a whole introduction, minutes
+        of speech for some articles; "tell me more" goes on from here.
+        """
+        summary = result.summary or ""
+        if result.best_passage:
+            return result.best_passage
+        count = int(self.settings.get("spoken_sentences", SPOKEN_SENTENCES))
+        if count <= 0:
+            return summary
+        ends = [m.start() for m in _SENTENCE_END.finditer(summary)]
+        return summary[:ends[count - 1]] if len(ends) >= count else summary
+
+    def _keep_the_rest(self, session, result: WikipediaResult, spoken: str):
+        """Leave what wasn't said for a "tell me more"."""
+        chunks = self._remaining_chunks(result.summary, spoken)
+        if chunks:
+            session.set_intent_context(PREV_WIKI_ARTICLE_CONTEXT,
+                                       _CONTEXT_SEP.join([result.title] + chunks),
+                                       owner_id=self.skill_id, turns_remaining=3)
+
     # explicit wikipedia requests
     @intent_handler("wiki.intent")
     def handle_search(self, message):
@@ -108,13 +137,9 @@ class WikipediaSkill(OVOSSkill):
         results = self.wiki.search(query, lang=sess.lang)
         if results:
             best = results[0]
-            spoken = best.best_passage or best.summary
+            spoken = self._spoken(best)
             self.speak(spoken)
-            chunks = self._remaining_chunks(best.summary, spoken)
-            if chunks:
-                sess.set_intent_context(PREV_WIKI_ARTICLE_CONTEXT,
-                                         _CONTEXT_SEP.join([best.title] + chunks),
-                                         owner_id=self.skill_id, turns_remaining=3)
+            self._keep_the_rest(sess, best, spoken)
         else:
             self.speak_dialog("no_answer")
 
@@ -130,7 +155,7 @@ class WikipediaSkill(OVOSSkill):
     @intent_handler("wiki_more.intent", requires_context=[PREV_WIKI_ARTICLE_CONTEXT])
     def handle_wiki_more_intent(self, message):
         """Follow-up "tell me more" -- speak the next unread chunk of the
-        last article looked up via ``handle_search``.
+        last article looked up, by ``handle_search`` or for common query.
 
         Gated on OVOS-CONTEXT-1 ``requires_context`` rather than a keyword
         vocab: "tell me more" has no meaning of its own, it only fires as a
@@ -181,9 +206,12 @@ class WikipediaSkill(OVOSSkill):
 
     # common query
     def cq_callback(self, utterance: str, answer: str, lang: str):
-        """ If selected show gui """
+        """ If selected show gui, and keep the rest for "tell me more" """
         sess = SessionManager.get()
-        img = self.session_results.get(sess.session_id, {}).get("image")
+        found = self.session_results.get(sess.session_id, {})
+        if found.get("results"):
+            self._keep_the_rest(sess, found["results"][0], answer)
+        img = found.get("image")
         if img:
             self.gui.show_image(img)
 
@@ -212,7 +240,8 @@ class WikipediaSkill(OVOSSkill):
         results = self.wiki.search(self._subject(phrase, lang), lang=sess.lang)
         if results:
             best = results[0]
-            self.log.info(f"Wikipedia answer: {best.summary}")
+            spoken = self._spoken(best)
+            self.log.info(f"Wikipedia answer: {spoken}")
             self.session_results[sess.session_id]["results"] = results
             self.session_results[sess.session_id]["image"] = best.image
-            return best.summary, best.conf
+            return spoken, best.conf

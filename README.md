@@ -75,7 +75,7 @@ A reranker re-scores all candidate pages against the original query with a cross
 
 ### Extractive QA (`extractive_qa`)
 
-By default the skill speaks the full introductory summary of the best Wikipedia article, which can be several sentences long. An extractive QA plugin reads that summary and extracts the single passage most likely to directly answer the user's question.
+By default the skill speaks the first two sentences of the best Wikipedia article's introduction; "tell me more" goes on from there. Set `spoken_sentences` to another number, or to `0` for the whole introduction. An extractive QA plugin reads that summary and extracts the single passage most likely to directly answer the user's question.
 
 **Without extractive QA** — "Tell me about Ada Lovelace":
 > *"Ada Lovelace was an English mathematician and writer, chiefly known for her work on Charles Babbage's proposed mechanical general-purpose computer, the Analytical Engine. She was the first to recognise that the machine had applications beyond pure calculation..."*
